@@ -1,41 +1,51 @@
 <?php
+session_start();
 require_once 'db.php';
 
 class UserRegistration {
 
     private $db;
-    private $name;
     private $email;
-    private $phone;
+    private $Dob;
     private $password;
+    private $fname;
+    private $lname;
 
-    public function __construct($name, $email, $phone, $password) {
+    public function __construct($email, $Dob, $password, $fname, $lname) {
         global $conn;
 
         $this->db = $conn;
-        $this->name = $name;
         $this->email = $email;
-        $this->phone = $phone;
+        $this->Dob = $Dob;
         $this->password = $password;
+        $this->fname = $fname;
+        $this->lname = $lname;
     }
 
     public function registerUser() {
 
-        $sql = "INSERT INTO register (name, email, phone, password, dt)
-                VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)";
+        $sql = "INSERT INTO register (email, Dob, password, fname, lname, dt)
+                VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)";
 
         $statement = $this->db->prepare($sql);
 
         $statement->bind_param(
-            "ssss",
-            $this->name,
+            "sssss",
             $this->email,
-            $this->phone,
-            $this->password
+            $this->Dob,
+            $this->password,
+            $this->fname,
+            $this->lname
         );
 
         if ($statement->execute()) {
+
+
+            $_SESSION['email'] = $this->email;
+            
+
             $statement->close();
+
             return true;
         }
 
@@ -46,21 +56,39 @@ class UserRegistration {
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $name = htmlspecialchars(trim($_POST['name']));
     $email = filter_var(trim($_POST['email']), FILTER_VALIDATE_EMAIL);
-    $phone = htmlspecialchars(trim($_POST['phone']));
+    $Dob = trim($_POST['Dob']);
     $password = password_hash(trim($_POST['password']), PASSWORD_BCRYPT);
+    $fname = trim($_POST['fname']);
+    $lname = trim($_POST['lname']);
 
     if (!$email) {
-        die("Invalid Email");
+        die("Invalid email address.");
     }
 
-    $user = new UserRegistration($name, $email, $phone, $password);
+    
+    $check = $conn->prepare("SELECT sno FROM register WHERE email = ?");
+    $check->bind_param("s", $email);
+    $check->execute();
+    $result = $check->get_result();
+
+    if ($row = $result->fetch_assoc()) {
+
+        $check->close();
+        die("Email already exists.");
+    }
+    
+
+    $check->close();
+
+  
+    $user = new UserRegistration($email, $Dob, $password, $fname, $lname);
 
     if ($user->registerUser()) {
-        echo "Registration Successful";
+        header("Location: ../index.php");
+        exit();
     } else {
-        echo "Registration Failed";
+        echo "Registration failed.";
     }
 }
 ?>
