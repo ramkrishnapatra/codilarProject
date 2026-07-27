@@ -7,7 +7,7 @@ const closeBtn = document.getElementById('closeBtn');
 
 openLogin.onclick=function() {
     <?php if(isset($_SESSION['email']) ){?>
-    window.location.href = "Form/logOut.php";
+    window.location.href = "logOut.php";
 
     
 

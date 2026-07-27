@@ -85,3 +85,10 @@
   cursor:pointer;
    color: grey;
 }
+
+#sidebarPhotoList li a{
+  text-decoration: none;
+  color: white;
+}
+
+

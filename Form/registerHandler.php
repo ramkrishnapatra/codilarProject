@@ -24,6 +24,10 @@ class UserRegistration {
 
     public function registerUser() {
 
+         
+
+
+
         $sql = "INSERT INTO register (email, Dob, password, fname, lname, dt)
                 VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)";
 
@@ -64,6 +68,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (!$email) {
         die("Invalid email address.");
+        
     }
 
     

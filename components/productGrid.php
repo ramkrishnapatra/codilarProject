@@ -1,3 +1,4 @@
+<script>
 const productUrls = [
     "https://image.hm.com/assets/hm/89/6d/896d27c1b482f93527a3d1d1323ac652ab48564d.jpg?imwidth=384",
     "https://image.hm.com/assets/hm/16/98/16980659f4dddea28c070f567b5ebbb19b2de7d1.jpg?imwidth=384",
@@ -53,17 +54,13 @@ cards.forEach(e => {
 });
 cardContainer.appendChild(ulCard);
 
+</script>
 
 
 
 
 
-/*<div>
-    <img src="https://image.hm.com/content/dam/global_campaigns/season_03/women/startpage-category-entries-assets/wk29/CE=Dresses-WCE-wk29.jpg?imwidth=1536" alt="">
-        <div>
-            <p style="color: white;">TROUSERS</p>
-            <p>EXPLORE</p>
-        </div>
-</div>*/
+
+
 
 
