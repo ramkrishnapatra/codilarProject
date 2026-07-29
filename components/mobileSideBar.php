@@ -110,7 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (hamburgerBtn) {
         hamburgerBtn.addEventListener("click", () => {
             mobileSidebar.classList.add("active");
-            mobileSidebarOverlay.classList.add("active");
+            
         });
     }
 

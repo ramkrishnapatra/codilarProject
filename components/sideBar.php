@@ -57,26 +57,38 @@ document.querySelectorAll('.nav_category_item').forEach(item => {
     item.addEventListener('mouseenter', (e) => {
         const category_id = e.target.getAttribute('category_id');
 
-        fetch(`http://localhost/CodilarProject/api/getSubcategories.php?category_id=${category_id}`)
+     fetch(`http://localhost/CodilarProject/api/getSubcategories.php?category_id=${category_id}`)
             .then(r =>
              r.json()
             )
             .then(d => {
                 const sidebarPhotoList = document.getElementById("sidebarPhotoList");
+                const contentUl1=document.getElementById('contentUl1');
                 // console.log(d.data);
                 
                 sidebarPhotoList.innerHTML = "";
+                contentUl1.innerHTML="";
 
 
                     d.data.forEach(sub => {
                         const liElement = document.createElement('li');
+                        const liElement_name = document.createElement('li');
+
+                        liElement_name.innerHTML = `
+                            <a href="plp.php?subcategory_id=${sub.subcategory_id}&subcategory_name=${encodeURIComponent(sub.subcategory_name)}"> 
+                                <p>${sub.subcategory_name}</p>
+                            </a>
+                        `;
+
                         liElement.innerHTML = `
                             <a href="plp.php?subcategory_id=${sub.subcategory_id}&subcategory_name=${encodeURIComponent(sub.subcategory_name)}">
                                 <img src="${sub.image_url}" alt="gallery image"> 
                                 <p>${sub.subcategory_name}</p>
                             </a>
                         `;
+
                         sidebarPhotoList.appendChild(liElement);
+                        contentUl1.appendChild(liElement_name);
                     });
             })
             .catch(err => console.error("Error:", err));
@@ -98,22 +110,14 @@ document.querySelectorAll('.nav_category_item').forEach(item => {
     
     
     
-    
-    const sidebarContents1=[
-        "NEW IN","MUST HAVE JEANS","AIRY SUMMER TOPS","MOST LOVED"
-    ]
+   
     const sidebarContents2=[
       "CLOTHING","SHOES","LINGERIE","ACCESSORIES","SALE","NEW IN: PERFUMES","HOME","BEAUTY","SPORT"
     ]
 
-const contentUl1 = document.getElementById("contentUl1");
 const contentUl2 = document.getElementById("contentUl2");
 
-sidebarContents1.forEach(e => {
-    const liElement = document.createElement("li");
-    liElement.innerHTML = `<p>${e}</p>`;
-    contentUl1.appendChild(liElement);
-});
+
 sidebarContents2.forEach(e => {
     const liElement = document.createElement("li");
     liElement.innerHTML = `<p>${e}</p>`;

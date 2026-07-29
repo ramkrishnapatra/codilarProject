@@ -103,6 +103,9 @@ session_start();
 
         </div>
 
+
+        
+
         <div class="blank"></div>
         <div class="reUseDiv">
             <p>NEW IN</p>
@@ -155,6 +158,7 @@ session_start();
             <form action="Form/loginHandler.php" method="post">
                 <label for="emailInput">Email <span>*</span></label>
                 <input type="email" id="emailInput" name="email" placeholder="Email" required>
+                <p style="color:red;display:none" id="wrongPass_message">Wrong Password</p> 
                 <label for="passwordInput">Password <span>*</span></label>
                 <input type="password" id="passwordInput" name="password" placeholder="Password" required>
 
@@ -239,13 +243,30 @@ require_once 'components/footer.php';
     ?>
 
 
-        <?php
-if(isset($_GET['showSignup'])){
-echo '
-<script>
-document.getElementById("signupForm").style.display = "block";
-</script>
-';
+<?php
+if (isset($_GET['showSignup'])) {
+    echo '<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var signupModal = document.getElementById("signupForm");
+        if (signupModal) signupModal.style.display = "block";
+    });
+    </script>';
+}
+
+
+if (isset($_GET['showLogin'])) {
+    echo '<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var loginModal = document.getElementById("loginForm");
+        if (loginModal) loginModal.style.display = "block";';
+
+    if (isset($_GET['error']) && $_GET['error'] === 'wrongpass') {
+        echo 'var errorMsg = document.getElementById("wrongPass_message");
+        if (errorMsg) errorMsg.style.display = "block";';
+    }
+
+    echo '});
+    </script>';
 }
 ?>
 

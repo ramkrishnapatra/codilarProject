@@ -31,6 +31,7 @@
 .sidebar-content::-webkit-scrollbar{
   display: none;
 }
+
 .sidebarImg{
   padding: 0;
   width: 40%;
@@ -86,7 +87,7 @@
    color: grey;
 }
 
-#sidebarPhotoList li a{
+ a{
   text-decoration: none;
   color: white;
 }

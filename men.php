@@ -56,7 +56,7 @@ session_start();
         </div>
 
         <img class="smallImage "
-            src="https://image.hm.com/content/dam/global_campaigns/season_03/men/start-page-assets/w30/MF05263P20-16x9-men-start-page-prio-week-30.jpg?imwidth=1920"
+            src="https://image.hm.com/content/dam/global_campaigns/season_04/men/startpage-assets/w31/MF05263P02-4x5-men-startpage-wk31.jpg?imwidth=1024"
             alt="">
 
 
@@ -71,7 +71,7 @@ session_start();
         <div class="WrapDiv ">
             <div class="WrapDiv2">
                 <img class="wrapImage"
-                    src="https://image.hm.com/content/dam/ind-local-assets/IN_dd10263p12_Wk28_2x3.jpg?imwidth=1024"
+                    src="https://image.hm.com/content/dam/global_campaigns/season_03/men/start-page-assets/wk26/Trousers-CE-Wk-26-30.jpg?imwidth=768"
                     alt="">
                 <div class="overlayText" style="display: flex; gap: 4px;">
                     <div
@@ -92,7 +92,7 @@ session_start();
 
             <div class="WrapDiv2">
                 <img class="wrapImage"
-                    src="https://image.hm.com/content/dam/global_campaigns/season_03/women/startpage-category-entries-assets/wk28/WA10263P25-2x3-startpage-wk28.jpg?imwidth=1024"
+                    src="https://image.hm.com/content/dam/global_campaigns/season_03/men/start-page-assets/wk26/Jeans-shorts-CE-Wk-26-30.jpg?imwidth=768"
                     alt="">
                 <div class="reUseDiv sticky2">
                     <p>VACATION MODE</p>

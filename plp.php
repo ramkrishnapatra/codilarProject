@@ -105,7 +105,7 @@ $productData = json_decode($res, true);
            <div class="subCategory_card">
         <img src="<?php echo $product['image_url'] ?? ''; ?>"> 
         <p><?php echo $product['product_name'] ?? ''; ?></p>
-        <p><?php echo $product['price'] ?? ''; ?></p>
+        <p><?php echo "₹" . $product['price'] ?? ''; ?></p>
     </div>
         <?php } ?>
     </div>

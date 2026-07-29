@@ -54,13 +54,9 @@ body{
     display: block;
 }
 
-.WrapDiv{
+.WrapDiv {
     width: 100%;
-     height: auto;
-    display: flex;
-    
-}
-.WrapDiv{
+    height: auto;
     display: flex;
     flex-wrap: wrap;
     margin: 0;
@@ -68,12 +64,16 @@ body{
 
 .WrapDiv2 {
     width: 50%;
-    display: block;
     position: relative;
     margin: 0;
+    box-sizing: border-box; /* Prevents overflow if padding/borders are added later */
 }
+
 .WrapDiv .wrapImage {
     width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3; /* Reserves the exact 2x3 frame before image downloads */
+    object-fit: cover;
     display: block;
     margin: 0;
 }

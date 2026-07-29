@@ -35,10 +35,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
         }
 
-        else {
+      else {
     $check->close();
-    // echo "login failed.";
-    }
+    header("Location: ../index.php?showLogin=1&error=wrongpass");
+    exit();
+}
 }
 }
 ?>
