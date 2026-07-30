@@ -11,21 +11,33 @@ curl_setopt($product_grids, CURLOPT_RETURNTRANSFER, true);
 $res_grids = curl_exec($product_grids);
 curl_close($product_grids);
 $productData_grids = json_decode($res_grids, true);
+
+
 ?>
 
 <script>
 
 const products = <?php echo json_encode($productData_grids['data']); ?>;
 
+const wrapImage1 = document.getElementById('wrapImage1');
+const wrapImage2 = document.getElementById('wrapImage2');
+const smallImage = document.getElementsByClassName('smallImage')[0];
+
+wrapImage1.src = products[0].image_url;
+wrapImage2.src = products[1].image_url;
+smallImage.src = products[2].image_url;
+
+
+
+
+
+
 const container = document.getElementById('gridItems');
 const ulElement = document.createElement('ul');
 ulElement.id = "list";
 
 
-
-
-
-for (let i = 0;  i < 12; i++) {
+for (let i = 3;  i < 15; i++) {
     const liElement = document.createElement('li');
     liElement.innerHTML = `
         <img src="${products[i].image_url}"  width="200" height="300">

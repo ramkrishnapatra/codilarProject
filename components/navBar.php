@@ -6,6 +6,21 @@ curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 $response=curl_exec($ch);
 curl_close($ch);
 $data = json_decode($response, true);
+
+
+$selectedCategoryId = isset($_GET['category_id']) ? $_GET['category_id'] : 1;
+
+$categoryImage = "";
+
+foreach ($data['data'] as $category) {
+    if ($category['category_id'] == $selectedCategoryId) {
+        $categoryImage = $category['image_url'];
+        break;
+    }
+}
+
+
+
 ?>
 
  <nav class="navbar" style="padding: 12px 25px;">
@@ -18,13 +33,13 @@ $data = json_decode($response, true);
                  $n=strtolower($category['category_name'] );  
                     ?>
                 
-                <a href="<?php echo urlencode($n); ?>.php?category_id=<?php echo $category['category_id']; ?>"><li class="nav_category_item" category_id="<?php echo $category['category_id']; ?>">
+                <a href="index.php?category_id=<?php echo $category['category_id']; ?>"><li class="nav_category_item" category_id="<?php echo $category['category_id']; ?>">
                     <?php echo $category['category_name'];?></li></a>
             <?php } ?>
             </ul>
         </div>
         <ul class="navIconList">
-            <li><img src="navBar_svgs/search.svg" alt="Search Icon"></li>
+            <li  onclick="openSearchbar()"><img src="navBar_svgs/search.svg" alt="Search Icon"></li>
             <li id="openLogin"><img  src="navBar_svgs/userIcon.svg" alt="User Icon"></li>
             <li><img src="navBar_svgs/heartIcon.svg" alt="Heart Icon"></li>
             <li><img src="navBar_svgs/bagIcon.svg" alt="Bag Icon"></li>
@@ -32,4 +47,15 @@ $data = json_decode($response, true);
 
         </ul>
     </nav>
+    <script>
+
+function openSearchbar() {
+  const searchPanel = document.getElementById('searchPanel');
+  const searchInput = document.getElementById('searchInput');
+  if (searchPanel) {
+    searchPanel.classList.add('active');
+    if (searchInput) searchInput.focus();
+  }
+}
+    </script>
 

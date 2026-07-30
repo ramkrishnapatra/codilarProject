@@ -1,5 +1,7 @@
 <?php
-
+$productData = null;
+$url = null;
+if (isset($_GET['subcategory_id'])) {
 $subcategoryId = $_GET['subcategory_id'];
 $subcategoryName= $_GET['subcategory_name'];
 
@@ -11,6 +13,38 @@ curl_setopt($productCh, CURLOPT_RETURNTRANSFER, true);
 $res = curl_exec($productCh);
 curl_close($productCh);
 $productData = json_decode($res, true);
+}
+else if (isset($_GET['subcategory_name'])) {
+ $subcategoryName= $_GET['subcategory_name'];
+
+$url = "http://localhost/CodilarProject/api/getProducts.php?subcategory_name=" . rawurlencode($subcategoryName);
+
+$productCh = curl_init();
+curl_setopt($productCh, CURLOPT_URL, $url);
+curl_setopt($productCh, CURLOPT_RETURNTRANSFER, true);
+$res = curl_exec($productCh);
+curl_close($productCh);
+$productData = json_decode($res, true);
+}
+else if (isset($_GET['product_name'])) {
+ $productName= $_GET['product_name'];
+
+$url = "http://localhost/CodilarProject/api/getProducts.php?product_name=" . rawurlencode($productName);
+
+$productCh = curl_init();
+curl_setopt($productCh, CURLOPT_URL, $url);
+curl_setopt($productCh, CURLOPT_RETURNTRANSFER, true);
+$res = curl_exec($productCh);
+curl_close($productCh);
+$productData = json_decode($res, true);
+}
+
+
+
+
+
+
+
 ?>
 
 <!DOCTYPE html>
@@ -84,6 +118,7 @@ $productData = json_decode($res, true);
         <link rel="stylesheet" href="css/sidebar.css">
         <link rel="stylesheet" href="css/mobileSideBar.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <link rel="stylesheet" href="css/searchbar.css">
 
 </head>
 <body>
@@ -95,7 +130,13 @@ $productData = json_decode($res, true);
 
        <div class="subCategory_name">
 
-       <h1><?php echo $subcategoryName ?></h1>
+     <h1>
+<?php
+echo htmlspecialchars(
+    $subcategoryName ?? $productName ?? 'Products'
+);
+?>
+</h1>
 
        </div>
 
@@ -115,6 +156,7 @@ $productData = json_decode($res, true);
 require_once 'components/sideBar.php';
 require_once 'components/footer.php';
 require_once 'components/mobileSideBar.php';
+include 'components/searchbar.php'
 
 ?>
 </body>

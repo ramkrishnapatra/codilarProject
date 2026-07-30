@@ -1,0 +1,111 @@
+/* Container - slides from right */
+.searchbar {
+  position: fixed;
+  top: 0;
+  right: -480px;
+  width: 480px;
+  height: 100vh;
+  background-color: #000000;
+  color: #ffffff;
+  padding: 30px 25px;
+  box-sizing: border-box;
+  transition: right 0.3s ease;
+  z-index: 9999;
+  font-family: Arial, sans-serif;
+  overflow-y: auto;
+}
+
+/* Slide active state */
+.searchbar.active {
+  right: 0;
+}
+
+/* Search Header Input */
+.searchbar .searchbar-header {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #555555;
+  padding-bottom: 8px;
+  margin-bottom: 35px;
+}
+
+.searchbar .search-icon {
+  color: #888888;
+  font-size: 16px;
+  margin-right: 10px;
+}
+
+.searchbar input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.searchbar input::placeholder {
+  color: #777777;
+}
+
+.searchbar .close-icon {
+  color: #ffffff;
+  font-size: 22px;
+  cursor: pointer;
+  padding-left: 10px;
+}
+
+/* Sections & Typography */
+.searchbar .searchbar-section {
+  margin-bottom: 30px;
+}
+
+.searchbar .searchbar-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.searchbar p {
+  margin: 0;
+  color: #ffffff;
+}
+
+.searchbar p.searchbar-heading {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+}
+
+.searchbar .searchbar-clear-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.searchbar a.searchbar-item {
+  font-size: 14px;
+  margin-top: 15px;
+  cursor: pointer;
+  color: #dddddd;
+  display: block;
+}
+
+.searchbar a.searchbar-item:hover {
+  color: #ffffff;
+}
+
+.searchbar .searchbar-results {
+  margin-top: 10px;
+}
+@media (max-width:768px){
+    .searchbar {
+        width: 100%;
+    }
+}

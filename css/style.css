@@ -207,7 +207,8 @@ video{
 .smallImage{
      width: 100%;
     height: auto;
-    display: block;   
+    display: block;  
+    object-fit: contain; 
 }
 
 .WrapDiv .WrapDiv2{

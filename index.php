@@ -17,6 +17,7 @@ session_start();
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/mobileSideBar.css">
+     <link rel="stylesheet" href="css/searchbar.css">
 
 </head>
 
@@ -40,9 +41,7 @@ session_start();
 
     <div class="container">
 
-        <img class="bigImage"
-            src="https://image.hm.com/content/dam/global_campaigns/season_03/women/startpage-category-entries-assets/wk28/WA10263P76-16x9-startpage-wk28.jpg?imwidth=1920"
-            alt="">
+            <img class="bigImage" src="<?php echo $categoryImage; ?>" alt="">
 
 
         <div style="display: flex; gap: 4px; position: absolute; top: 10%; left: 60%;">
@@ -56,7 +55,7 @@ session_start();
         </div>
 
         <img class="smallImage "
-            src="https://image.hm.com/content/dam/global_campaigns/season_03/women/startpage-category-entries-assets/wk28/WA10263P76-2x3-startpage-wk28.jpg?imwidth=768"
+            src=""
             alt="">
 
 
@@ -70,8 +69,8 @@ session_start();
 
         <div class="WrapDiv ">
             <div class="WrapDiv2">
-                <img class="wrapImage"
-                    src="https://image.hm.com/content/dam/ind-local-assets/IN_dd10263p12_Wk28_2x3.jpg?imwidth=1024"
+                <img id="wrapImage1" class="wrapImage"
+                   src=""
                     alt="">
                 <div class="overlayText" style="display: flex; gap: 4px;">
                     <div
@@ -91,8 +90,8 @@ session_start();
 
 
             <div class="WrapDiv2">
-                <img class="wrapImage"
-                    src="https://image.hm.com/content/dam/global_campaigns/season_03/women/startpage-category-entries-assets/wk28/WA10263P25-2x3-startpage-wk28.jpg?imwidth=1024"
+                <img id="wrapImage2" class="wrapImage"
+                    src=""
                     alt="">
                 <div class="reUseDiv sticky2">
                     <p>VACATION MODE</p>
@@ -239,6 +238,7 @@ require_once 'components/footer.php';
     <?php
     include 'Form/form.php';
     include 'components/productGrid.php';
+    include 'components/searchbar.php'
    
     ?>
 
