@@ -1,7 +1,7 @@
 <!-- Searchbar Drawer Component -->
 
 <div class="searchbar" id="searchPanel">
-  
+
   <!-- Search Input Header -->
   <div class="searchbar-header">
     <span class="search-icon">🔍</span>
@@ -65,7 +65,7 @@
     // Auto-search logic on keyup
     let debounceTimer;
     if (searchInput) {
-      searchInput.addEventListener('input', function () {
+      searchInput.addEventListener('input', function() {
         const query = this.value.trim();
         clearTimeout(debounceTimer);
 
@@ -100,16 +100,16 @@
 
 
 
-if (subcategories.length > 0) {
-  subcategories.forEach(sub => {
-    const item = document.createElement('a');
-    item.className = 'searchbar-item';
-    item.href = `plp.php?subcategory_name=${encodeURIComponent(sub.subcategory_name)}`;
-    
-    item.innerText = sub.subcategory_name;
-    searchResults.appendChild(item);
-  });
-}
+      if (subcategories.length > 0) {
+        subcategories.forEach(sub => {
+          const item = document.createElement('a');
+          item.className = 'searchbar-item';
+          item.href = `plp.php?subcategory_name=${encodeURIComponent(sub.subcategory_name)}`;
+
+          item.innerText = sub.subcategory_name;
+          searchResults.appendChild(item);
+        });
+      }
 
 
       if (products.length > 0) {
@@ -124,5 +124,4 @@ if (subcategories.length > 0) {
       }
     }
   })();
-
 </script>

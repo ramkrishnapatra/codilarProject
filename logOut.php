@@ -14,82 +14,85 @@ if (isset($_POST['logout'])) {
 
 
 
-    
-    $email=$_SESSION['email'];
-    $sql="SELECT * FROM register WHERE email = ? LIMIT 1";
-    $stmt= $conn->prepare($sql);
-    $stmt->bind_param("s",$email);
-    $stmt->execute();
-    $result=$stmt->get_result();
-    $row=$result->fetch_assoc();
-    $fname=$row['fname'];
-    $lname=$row['lname'];
-    
+
+$email = $_SESSION['email'];
+$sql = "SELECT * FROM register WHERE email = ? LIMIT 1";
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("s", $email);
+$stmt->execute();
+$result = $stmt->get_result();
+$row = $result->fetch_assoc();
+$fname = $row['fname'];
+$lname = $row['lname'];
+
 
 ?>
 
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Logout</title>
     <style>
-        *{
-            margin:0;
-            padding:0;
+        * {
+            margin: 0;
+            padding: 0;
         }
-        </style>
-        <link rel="stylesheet" href="css/navbar.css">
-        <link rel="stylesheet" href="css/footer.css">
-        
-        
+    </style>
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+
+
 </head>
+
 <body>
 
-<?php
-require_once 'components/navBar.php';
-?>
-
-
-
-
-<h2>Current User Data</h2>
-<p>Welcome 
     <?php
-    echo "<span>$fname</span>
+    require_once 'components/navBar.php';
+    ?>
+
+
+
+
+    <h2>Current User Data</h2>
+    <p>Welcome
+        <?php
+        echo "<span>$fname</span>
     <span>$lname</span>
     "
+        ?>
+    </p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <form method="post">
+        <button type="submit" name="logout">Logout</button>
+    </form>
+
+
+
+
+
+
+
+    <?php
+    require_once 'components/footer.php';
     ?>
-</p>
-
-
-
-
-  
-
-  
-
-
-
-
-
-
-<form method="post">
-    <button type="submit" name="logout">Logout</button>
-</form>
-
-
-
-
-
-
-
-<?php
-require_once 'components/footer.php';
-?>
 
 
 
 </body>
+
 </html>

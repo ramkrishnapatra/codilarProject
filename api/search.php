@@ -32,7 +32,6 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
             "subcategories" => $subResults,
             "products" => $prodResults
         ]);
-
     } else {
         // Return empty arrays if no search term was provided
         echo json_encode([
@@ -41,7 +40,6 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
             "products" => []
         ]);
     }
-
 } else {
     http_response_code(405);
     echo json_encode([
@@ -49,4 +47,3 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
         "message" => "Only GET requests are allowed."
     ]);
 }
-?>

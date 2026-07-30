@@ -104,8 +104,8 @@
 .searchbar .searchbar-results {
   margin-top: 10px;
 }
-@media (max-width:768px){
-    .searchbar {
-        width: 100%;
-    }
+@media (max-width: 768px) {
+  .searchbar {
+    width: 100%;
+  }
 }

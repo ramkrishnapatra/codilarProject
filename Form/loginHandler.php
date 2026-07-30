@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         die("Invalid email address.");
     }
 
-    
+
     $check = $conn->prepare("SELECT password FROM register WHERE email = ?");
     $check->bind_param("s", $email);
     $check->execute();
@@ -20,26 +20,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $row = $result->fetch_assoc();
 
     if (!$row) {
-    $check->close();
-    header("Location: ../index.php?showSignup=1");
-    exit();
-
-    }else{
-
-
-    if (password_verify($password , $row['password'])) {
-            $_SESSION['email'] = $email;
-         
-            $check->close();
-             header("Location: ../index.php");
+        $check->close();
+        header("Location: ../index.php?showSignup=1");
         exit();
-        }
+    } else {
 
-      else {
-    $check->close();
-    header("Location: ../index.php?showLogin=1&error=wrongpass");
-    exit();
+
+        if (password_verify($password, $row['password'])) {
+            $_SESSION['email'] = $email;
+
+            $check->close();
+            header("Location: ../index.php");
+            exit();
+        } else {
+            $check->close();
+            header("Location: ../index.php?showLogin=1&error=wrongpass");
+            exit();
+        }
+    }
 }
-}
-}
-?>

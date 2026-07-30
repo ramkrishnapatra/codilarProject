@@ -3,7 +3,7 @@ header('Content-Type: application/json');
 require_once '../Form/db.php';
 
 if ($_SERVER["REQUEST_METHOD"] === "GET") {
-    $category_id=$_GET['category_id'];
+    $category_id = $_GET['category_id'];
 
     $stmt = $conn->prepare("SELECT * FROM subcategories WHERE category_id= ?");
     $stmt->bind_param("i", $category_id);
@@ -16,7 +16,6 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
         "success" => true,
         "data" => $subcategories
     ]);
-    
+
     $stmt->close();
 }
-?>

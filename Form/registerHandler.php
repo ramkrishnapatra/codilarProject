@@ -2,7 +2,8 @@
 session_start();
 require_once 'db.php';
 
-class UserRegistration {
+class UserRegistration
+{
 
     private $db;
     private $email;
@@ -11,7 +12,8 @@ class UserRegistration {
     private $fname;
     private $lname;
 
-    public function __construct($email, $Dob, $password, $fname, $lname) {
+    public function __construct($email, $Dob, $password, $fname, $lname)
+    {
         global $conn;
 
         $this->db = $conn;
@@ -22,9 +24,10 @@ class UserRegistration {
         $this->lname = $lname;
     }
 
-    public function registerUser() {
+    public function registerUser()
+    {
 
-         
+
 
 
 
@@ -46,7 +49,7 @@ class UserRegistration {
 
 
             $_SESSION['email'] = $this->email;
-            
+
 
             $statement->close();
 
@@ -68,10 +71,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (!$email) {
         die("Invalid email address.");
-        
     }
 
-    
+
     $check = $conn->prepare("SELECT sno FROM register WHERE email = ?");
     $check->bind_param("s", $email);
     $check->execute();
@@ -82,11 +84,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $check->close();
         die("Email already exists.");
     }
-    
+
 
     $check->close();
 
-  
+
     $user = new UserRegistration($email, $Dob, $password, $fname, $lname);
 
     if ($user->registerUser()) {
@@ -96,4 +98,3 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         echo "Registration failed.";
     }
 }
-?>

@@ -1,63 +1,61 @@
-.navbar{
-    background-color:black;
-    color: white;
-    padding: 2px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    
- }
- .navTextList{
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 35px;
-    color: gray;    
+.navbar {
+  background-color: black;
+  color: white;
+  padding: 2px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
-.navTextList li:hover{
-    color: white;
-    cursor: pointer;
+.navTextList {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  color: gray;
 }
-.navIconList img:hover{   
-    cursor: pointer;
+.navTextList li:hover {
+  color: white;
+  cursor: pointer;
 }
-.navbar :first-child{
-    display: flex;
-    align-items: center;
-    gap: 4vw;
+.navIconList img:hover {
+  cursor: pointer;
 }
-.navIconList{
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 30px;
-   
+.navbar :first-child {
+  display: flex;
+  align-items: center;
+  gap: 4vw;
 }
-.navIconList img{
-    height: 18px;
+.navIconList {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 30px;
 }
-.navTextList a{
-    text-decoration: none;
-    color: white;
+.navIconList img {
+  height: 18px;
 }
-.hamburger{
-    display: none;
+.navTextList a {
+  text-decoration: none;
+  color: white;
 }
- .logo{
-    height: 8vh;
-    cursor: pointer;
+.hamburger {
+  display: none;
+}
+.logo {
+  height: 8vh;
+  cursor: pointer;
 }
 
-@media  (max-width:768px){
-    .navTextList{
+@media (max-width: 768px) {
+  .navTextList {
     display: none;
-}
+  }
 
-.hamburger{
+  .hamburger {
     display: block;
-}
+  }
 }

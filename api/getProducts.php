@@ -24,31 +24,24 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
         ]);
 
         $stmt->close();
-    } 
+    } else if (isset($_GET['subcategory_id'])) {
+        $subcategory_id = $_GET['subcategory_id'];
 
+        $stmt = $conn->prepare("SELECT * FROM products WHERE subcategory_id= ?");
+        $stmt->bind_param("i", $subcategory_id);
+        $stmt->execute();
+        $result = $stmt->get_result();
 
-else if (isset($_GET['subcategory_id'])) {
-    $subcategory_id=$_GET['subcategory_id'];
+        $products = $result->fetch_all(MYSQLI_ASSOC);
 
-    $stmt = $conn->prepare("SELECT * FROM products WHERE subcategory_id= ?");
-    $stmt->bind_param("i", $subcategory_id);
-    $stmt->execute();
-    $result = $stmt->get_result();
+        echo json_encode([
+            "success" => true,
+            "data" => $products
+        ]);
 
-    $products = $result->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+    } else if (isset($_GET['subcategory_name']) && !empty($_GET['subcategory_name'])) {
 
-    echo json_encode([
-        "success" => true,
-        "data" => $products
-    ]);
-    
-    $stmt->close();
-}
-
-
-
-else if (isset($_GET['subcategory_name']) && !empty($_GET['subcategory_name'])) {
-        
         $subcategory_name = $_GET['subcategory_name'];
 
         // Step A: Get the subcategory_id from the subcategories table
@@ -81,10 +74,8 @@ else if (isset($_GET['subcategory_name']) && !empty($_GET['subcategory_name'])) 
                 "data" => []
             ]);
         }
+    } else if (isset($_GET['product_name']) && !empty($_GET['product_name'])) {
 
-    }
-    else if (isset($_GET['product_name']) && !empty($_GET['product_name'])) {
-        
         $product_name = $_GET['product_name'];
 
         $stmt = $conn->prepare("SELECT * FROM products WHERE product_name = ?");
@@ -100,20 +91,10 @@ else if (isset($_GET['subcategory_name']) && !empty($_GET['subcategory_name'])) 
         ]);
 
         $stmt->close();
-
-    }
-
-
-
-
-
-else {
+    } else {
         echo json_encode([
             "success" => false,
             "message" => "category_id parameter is required."
         ]);
     }
-
 }
-
-?>

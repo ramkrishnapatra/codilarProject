@@ -17,7 +17,7 @@ session_start();
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/mobileSideBar.css">
-     <link rel="stylesheet" href="css/searchbar.css">
+    <link rel="stylesheet" href="css/searchbar.css">
 
 </head>
 
@@ -31,7 +31,7 @@ session_start();
     <hr class="line">
 
     <?php
-      require_once 'components/navBar.php';
+    require_once 'components/navBar.php';
     ?>
 
 
@@ -41,7 +41,7 @@ session_start();
 
     <div class="container">
 
-            <img class="bigImage" src="<?php echo $categoryImage; ?>" alt="">
+        <img class="bigImage" src="<?php echo $categoryImage; ?>" alt="">
 
 
         <div style="display: flex; gap: 4px; position: absolute; top: 10%; left: 60%;">
@@ -70,7 +70,7 @@ session_start();
         <div class="WrapDiv ">
             <div class="WrapDiv2">
                 <img id="wrapImage1" class="wrapImage"
-                   src=""
+                    src=""
                     alt="">
                 <div class="overlayText" style="display: flex; gap: 4px;">
                     <div
@@ -103,7 +103,7 @@ session_start();
         </div>
 
 
-        
+
 
         <div class="blank"></div>
         <div class="reUseDiv">
@@ -138,7 +138,7 @@ session_start();
             autoplay loop muted controls></video>
 
 
-       
+
 
 
 
@@ -157,7 +157,7 @@ session_start();
             <form action="Form/loginHandler.php" method="post">
                 <label for="emailInput">Email <span>*</span></label>
                 <input type="email" id="emailInput" name="email" placeholder="Email" required>
-                <p style="color:red;display:none" id="wrongPass_message">Wrong Password</p> 
+                <p style="color:red;display:none" id="wrongPass_message">Wrong Password</p>
                 <label for="passwordInput">Password <span>*</span></label>
                 <input type="password" id="passwordInput" name="password" placeholder="Password" required>
 
@@ -228,47 +228,47 @@ session_start();
 
 
 
-<?php
-require_once 'components/sideBar.php';
-require_once 'components/mobileSideBar.php';
-require_once 'components/footer.php';
+        <?php
+        require_once 'components/sideBar.php';
+        require_once 'components/mobileSideBar.php';
+        require_once 'components/footer.php';
 
-?>
+        ?>
 
-    <?php
-    include 'Form/form.php';
-    include 'components/productGrid.php';
-    include 'components/searchbar.php'
-   
-    ?>
+        <?php
+        include 'Form/form.php';
+        include 'components/productGrid.php';
+        include 'components/searchbar.php'
+
+        ?>
 
 
-<?php
-if (isset($_GET['showSignup'])) {
-    echo '<script>
+        <?php
+        if (isset($_GET['showSignup'])) {
+            echo '<script>
     document.addEventListener("DOMContentLoaded", function() {
         var signupModal = document.getElementById("signupForm");
         if (signupModal) signupModal.style.display = "block";
     });
     </script>';
-}
+        }
 
 
-if (isset($_GET['showLogin'])) {
-    echo '<script>
+        if (isset($_GET['showLogin'])) {
+            echo '<script>
     document.addEventListener("DOMContentLoaded", function() {
         var loginModal = document.getElementById("loginForm");
         if (loginModal) loginModal.style.display = "block";';
 
-    if (isset($_GET['error']) && $_GET['error'] === 'wrongpass') {
-        echo 'var errorMsg = document.getElementById("wrongPass_message");
+            if (isset($_GET['error']) && $_GET['error'] === 'wrongpass') {
+                echo 'var errorMsg = document.getElementById("wrongPass_message");
         if (errorMsg) errorMsg.style.display = "block";';
-    }
+            }
 
-    echo '});
+            echo '});
     </script>';
-}
-?>
+        }
+        ?>
 
 
 
