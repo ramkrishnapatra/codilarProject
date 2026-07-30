@@ -2,38 +2,50 @@
 header('Content-Type: application/json');
 require_once '../Form/db.php';
 
-if ($_SERVER["REQUEST_METHOD"] === "GET") {
+class search
+{
+    private $db;
+    private $q;
 
-    // Get the typed search string from URL parameter 'q'
-    $query = isset($_GET['q']) ? trim($_GET['q']) : '';
+    public function __construct($q)
+    {
+        global $conn;
+        $this->db = $conn;
+        $this->q = $q;
+    }
 
-    if (!empty($query)) {
-
-        // Add wildcard '%' at the end so it matches items STARTING with the typed letters
-        $searchParam = $query . "%";
-
-        // 1. Query Subcategories (Limit 5 results)
-        $stmt1 = $conn->prepare("SELECT subcategory_name FROM subcategories WHERE subcategory_name LIKE ? LIMIT 5");
-        $stmt1->bind_param("s", $searchParam);
+    public function search_results()
+    {
+        $stmt1 = $this->db->prepare("SELECT subcategory_name FROM subcategories WHERE subcategory_name LIKE ? LIMIT 5");
+        $stmt1->bind_param("s", $this->q);
         $stmt1->execute();
         $subResults = $stmt1->get_result()->fetch_all(MYSQLI_ASSOC);
         $stmt1->close();
 
-        // 2. Query Products (Limit 10 results)
-        $stmt2 = $conn->prepare("SELECT product_id, product_name FROM products WHERE product_name LIKE ? LIMIT 10");
-        $stmt2->bind_param("s", $searchParam);
+        $stmt2 = $this->db->prepare("SELECT product_id, product_name FROM products WHERE product_name LIKE ? LIMIT 10");
+        $stmt2->bind_param("s", $this->q);
         $stmt2->execute();
         $prodResults = $stmt2->get_result()->fetch_all(MYSQLI_ASSOC);
         $stmt2->close();
 
-        // Return matched subcategories and products
         echo json_encode([
             "success" => true,
             "subcategories" => $subResults,
             "products" => $prodResults
         ]);
+    }
+}
+
+
+if ($_SERVER["REQUEST_METHOD"] === "GET") {
+
+    $query = isset($_GET['q']) ? trim($_GET['q']) : '';
+
+    if (!empty($query)) {
+        $q = $query . "%";
+        $search = new search($q);
+        $search->search_results();
     } else {
-        // Return empty arrays if no search term was provided
         echo json_encode([
             "success" => true,
             "subcategories" => [],

@@ -2,16 +2,31 @@
 header('Content-Type: application/json');
 require_once '../Form/db.php';
 
+class getCategories
+{
+    private $db;
 
-$stmt = $conn->prepare("SELECT * FROM categories");
-$stmt->execute();
-$result = $stmt->get_result();
+    public function __construct()
+    {
+        global $conn;
+        $this->db = $conn;
+    }
 
-$categories = $result->fetch_all(MYSQLI_ASSOC);
+    public function category_fetch()
+    {
+        $stmt = $this->db->prepare("SELECT * FROM categories");
+        $stmt->execute();
+        $result = $stmt->get_result();
 
-echo json_encode([
-    "success" => true,
-    "data" => $categories
-]);
+        $categories = $result->fetch_all(MYSQLI_ASSOC);
 
-$stmt->close();
+        echo json_encode([
+            "success" => true,
+            "data" => $categories
+        ]);
+
+        $stmt->close();
+    }
+}
+$category = new getCategories();
+$category->category_fetch();

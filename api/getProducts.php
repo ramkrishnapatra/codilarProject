@@ -2,17 +2,28 @@
 header('Content-Type: application/json');
 require_once '../Form/db.php';
 
-if ($_SERVER["REQUEST_METHOD"] === "GET") {
+class getProduct_by_categoryID
+{
+    private $db;
+    private $category_id;
 
-    if (isset($_GET['category_id'])) {
-        $category_id = $_GET['category_id'];
+    public function __construct($category_id)
+    {
+        global $conn;
+        $this->db = $conn;
+        $this->category_id = $category_id;
+    }
+
+    public function products_fetch()
+    {
+
         $sql = "SELECT p.* 
                 FROM products p 
                 INNER JOIN subcategories s ON p.subcategory_id = s.subcategory_id
                 WHERE s.category_id = ?";
 
-        $stmt = $conn->prepare($sql);
-        $stmt->bind_param("i", $category_id);
+        $stmt = $this->db->prepare($sql);
+        $stmt->bind_param("i", $this->category_id);
         $stmt->execute();
         $result = $stmt->get_result();
 
@@ -24,11 +35,24 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
         ]);
 
         $stmt->close();
-    } else if (isset($_GET['subcategory_id'])) {
-        $subcategory_id = $_GET['subcategory_id'];
+    }
+}
+class getProduct_by_subCategoryID
+{
+    private $db;
+    private $subcategory_id;
 
-        $stmt = $conn->prepare("SELECT * FROM products WHERE subcategory_id= ?");
-        $stmt->bind_param("i", $subcategory_id);
+    public function __construct($subcategory_id)
+    {
+        global $conn;
+        $this->db = $conn;
+        $this->subcategory_id = $subcategory_id;
+    }
+
+    public function products_fetch()
+    {
+        $stmt = $this->db->prepare("SELECT * FROM products WHERE subcategory_id= ?");
+        $stmt->bind_param("i", $this->subcategory_id);
         $stmt->execute();
         $result = $stmt->get_result();
 
@@ -40,13 +64,24 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
         ]);
 
         $stmt->close();
-    } else if (isset($_GET['subcategory_name']) && !empty($_GET['subcategory_name'])) {
+    }
+}
+class getProduct_by_subCategoryName
+{
+    private $db;
+    private $subcategory_name;
 
-        $subcategory_name = $_GET['subcategory_name'];
+    public function __construct($subcategory_name)
+    {
+        global $conn;
+        $this->db = $conn;
+        $this->subcategory_name = $subcategory_name;
+    }
 
-        // Step A: Get the subcategory_id from the subcategories table
-        $stmt1 = $conn->prepare("SELECT subcategory_id FROM subcategories WHERE subcategory_name = ?");
-        $stmt1->bind_param("s", $subcategory_name);
+    public function products_fetch()
+    {
+        $stmt1 = $this->db->prepare("SELECT subcategory_id FROM subcategories WHERE subcategory_name = ?");
+        $stmt1->bind_param("s", $this->subcategory_name);
         $stmt1->execute();
         $subResult = $stmt1->get_result()->fetch_assoc();
         $stmt1->close();
@@ -54,8 +89,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
         if ($subResult) {
             $subcategory_id = $subResult['subcategory_id'];
 
-            // Step B: Get products matching that subcategory_id
-            $stmt2 = $conn->prepare("SELECT * FROM products WHERE subcategory_id = ?");
+            $stmt2 = $this->db->prepare("SELECT * FROM products WHERE subcategory_id = ?");
             $stmt2->bind_param("i", $subcategory_id);
             $stmt2->execute();
             $result = $stmt2->get_result();
@@ -68,18 +102,30 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
                 "data" => $products
             ]);
         } else {
-            // Subcategory name doesn't exist in subcategories table
             echo json_encode([
                 "success" => true,
                 "data" => []
             ]);
         }
-    } else if (isset($_GET['product_name']) && !empty($_GET['product_name'])) {
+    }
+}
 
-        $product_name = $_GET['product_name'];
+class getProduct_by_productName
+{
+    private $db;
+    private $product_name;
 
-        $stmt = $conn->prepare("SELECT * FROM products WHERE product_name = ?");
-        $stmt->bind_param("s", $product_name);
+    public function __construct($product_name)
+    {
+        global $conn;
+        $this->db = $conn;
+        $this->product_name = $product_name;
+    }
+
+    public function products_fetch()
+    {
+        $stmt = $this->db->prepare("SELECT * FROM products WHERE product_name = ?");
+        $stmt->bind_param("s", $this->product_name);
         $stmt->execute();
         $result = $stmt->get_result();
 
@@ -91,6 +137,29 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
         ]);
 
         $stmt->close();
+    }
+}
+
+if ($_SERVER["REQUEST_METHOD"] === "GET") {
+
+    if (isset($_GET['category_id'])) {
+        $category_id = $_GET['category_id'];
+        $getProduct_by_categoryID = new getProduct_by_categoryID($category_id);
+        $getProduct_by_categoryID->products_fetch();
+    } else if (isset($_GET['subcategory_id'])) {
+        $subcategory_id = $_GET['subcategory_id'];
+        $getProduct_by_subCategoryID = new getProduct_by_subCategoryID($subcategory_id);
+        $getProduct_by_subCategoryID->products_fetch();
+    } else if (isset($_GET['subcategory_name']) && !empty($_GET['subcategory_name'])) {
+
+        $subcategory_name = $_GET['subcategory_name'];
+        $getProduct_by_subCategoryName = new getProduct_by_subCategoryName($subcategory_name);
+        $getProduct_by_subCategoryName->products_fetch();
+    } else if (isset($_GET['product_name']) && !empty($_GET['product_name'])) {
+
+        $product_name = $_GET['product_name'];
+        $getProduct_by_productName = new getProduct_by_productName($product_name);
+        $getProduct_by_productName->products_fetch();
     } else {
         echo json_encode([
             "success" => false,

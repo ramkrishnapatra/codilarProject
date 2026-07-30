@@ -232,10 +232,6 @@ session_start();
         require_once 'components/sideBar.php';
         require_once 'components/mobileSideBar.php';
         require_once 'components/footer.php';
-
-        ?>
-
-        <?php
         include 'Form/form.php';
         include 'components/productGrid.php';
         include 'components/searchbar.php'
