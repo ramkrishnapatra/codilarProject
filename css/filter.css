@@ -1,0 +1,124 @@
+/* Container - slides from right */
+.filter {
+  position: fixed;
+  top: 0;
+  right: -460px;
+  width: 460px;
+  height: 100vh;
+  background-color: #1b1b1b;
+  color: #ffffff;
+  padding: 30px 25px;
+  box-sizing: border-box;
+  transition: right 0.3s ease;
+  z-index: 9999;
+  overflow-y: auto;
+}
+
+/* Slide active state */
+.filter.active {
+  right: 0;
+}
+.close-icon {
+  color: #ffffff;
+  font-size: 22px;
+  cursor: pointer;
+  padding-left: 10px;
+}
+.closeBtnDiv {
+  display: flex;
+  justify-content: end;
+  padding-bottom: 8px;
+  margin-bottom: 35px;
+  gap: 10vw;
+  position: sticky;
+}
+
+.price-section {
+  margin-bottom: 30px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 15px;
+  color: white;
+}
+
+.price-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.price-slider {
+  width: 100%;
+  accent-color: white;
+  cursor: pointer;
+}
+
+/* FILTER LIST */
+.filter-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0;
+  font-size: 15px;
+  cursor: pointer;
+}
+.filter-item:hover span {
+  color: #777;
+}
+
+/* BUTTONS */
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.btn-clear {
+  width: 48%;
+  padding: 15px;
+  background-color: #2a2a2a;
+  color: #777;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  height: 60px;
+}
+
+.btn-view {
+  width: 48%;
+  padding: 15px;
+  background-color: #f1f1f1;
+  color: black;
+  border: none;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  height: 60px;
+}
+
+.size_form {
+  display: none;
+}
+.sizeSelectHeader {
+  display: flex;
+  gap: 20px;
+  font-size: 25px;
+  cursor: pointer;
+}
+.sizeOption {
+  font-size: 20px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .filter {
+    width: 100%;
+  }
+}
