@@ -78,7 +78,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($row = $result->fetch_assoc()) {
 
         $check->close();
-        die("Email already exists.");
+        header("Location: ../index.php?showLogin=1");
     }
 
 

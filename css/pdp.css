@@ -1,0 +1,83 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: black;
+}
+.main-section {
+  width: 100%;
+  height: auto;
+  display: flex;
+}
+.image-section {
+  width: 50%;
+}
+.description-section {
+  width: 50%;
+  color: white;
+  padding: 8%;
+}
+/* svg {
+  fill: red;
+  stroke: red;
+} */
+.image-section img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+.description-heading {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+.description-heading p {
+  font-size: 20px;
+}
+.description-heading div {
+  width: 90%;
+}
+.different-img {
+  width: 100%;
+  display: flex;
+  list-style: none;
+  margin-top: 2rem;
+}
+.color {
+  font-size: 20px;
+  margin-top: 5rem;
+}
+
+.different-img a {
+  width: 20%;
+  height: 20%;
+}
+.different-img li {
+  width: 100%;
+  height: 100%;
+}
+.different-img li:hover {
+  border: 1px solid black;
+}
+.different-img li img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.addToBag {
+  color: black;
+  background-color: white;
+  width: 100%;
+  height: 3rem;
+  margin-top: 5rem;
+  margin-bottom: 2rem;
+}
+.faq-item {
+  padding: 2rem;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+.faq-item span {
+  color: white;
+}

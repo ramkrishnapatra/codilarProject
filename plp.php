@@ -50,6 +50,7 @@ $productData = json_decode($res, true);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="navBar_svgs/logo.png">
     <title>Products Listing Page</title>
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/footer.css">
@@ -94,11 +95,15 @@ $productData = json_decode($res, true);
 
     <div class="subCategory_images">
         <?php foreach ($productData['data'] as $product) { ?>
+
             <div class="subCategory_card">
-                <img src="<?php echo $product['image_url'] ?? ''; ?>">
+                <a href="pdp.php?product_id=<?php echo $product['product_id'] ?? ''; ?>">
+                    <img src="<?php echo $product['image_url'] ?? ''; ?>">
+                </a>
                 <p><?php echo $product['product_name'] ?? ''; ?></p>
                 <p><?php echo "₹" . $product['price'] ?? ''; ?></p>
             </div>
+
         <?php } ?>
     </div>
 

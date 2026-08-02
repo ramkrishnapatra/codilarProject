@@ -240,29 +240,31 @@ session_start();
 
 
         <?php
-        if (isset($_GET['showSignup'])) {
-            echo '<script>
+        if (!isset($_SESSION['email'])) {
+            if (isset($_GET['showSignup'])) {
+                echo '<script>
     document.addEventListener("DOMContentLoaded", function() {
         var signupModal = document.getElementById("signupForm");
         if (signupModal) signupModal.style.display = "block";
     });
     </script>';
-        }
+            }
 
 
-        if (isset($_GET['showLogin'])) {
-            echo '<script>
+            if (isset($_GET['showLogin'])) {
+                echo '<script>
     document.addEventListener("DOMContentLoaded", function() {
         var loginModal = document.getElementById("loginForm");
         if (loginModal) loginModal.style.display = "block";';
 
-            if (isset($_GET['error']) && $_GET['error'] === 'wrongpass') {
-                echo 'var errorMsg = document.getElementById("wrongPass_message");
+                if (isset($_GET['error']) && $_GET['error'] === 'wrongpass') {
+                    echo 'var errorMsg = document.getElementById("wrongPass_message");
         if (errorMsg) errorMsg.style.display = "block";';
-            }
+                }
 
-            echo '});
+                echo '});
     </script>';
+            }
         }
         ?>
 
