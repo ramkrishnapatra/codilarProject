@@ -1,7 +1,12 @@
+@font-face {
+  font-family: "Myfont";
+  src: url("../HMSlussenVariable[TITL\,wdth\,wght].ttf");
+}
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: "Myfont";
 }
 
 .subCategory_name {

@@ -41,9 +41,14 @@ $lname = $row['lname'];
     <title>account page</title>
 
     <style>
+        @font-face {
+  font-family: "Myfont";
+  src: url("HMSlussenVariable[TITL\,wdth\,wght].ttf");
+}
         * {
             margin: 0;
             padding: 0;
+            font-family: "Myfont";
         }
         .account_main_container{
             width: 100%;
