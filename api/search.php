@@ -16,6 +16,7 @@ class search
 
     public function search_results()
     {
+        // i am searchin in both table subcategories and products 
         $stmt1 = $this->db->prepare("SELECT subcategory_name FROM subcategories WHERE subcategory_name LIKE ? LIMIT 5");
         $stmt1->bind_param("s", $this->q);
         $stmt1->execute();

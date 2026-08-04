@@ -45,6 +45,33 @@ $lname = $row['lname'];
             margin: 0;
             padding: 0;
         }
+        .account_main_container{
+            width: 100%;
+            height:50vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background-color:black;
+            
+            
+        }
+        .account_main{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            color: white;
+        }
+        .account_main p{
+            font-size:50px;
+        }
+        button{
+            width:100px;
+            height:40px;
+            margin-top:20px;
+            border-radius:2px;
+            background-color:grey;
+            cursor:pointer;
+        }
     </style>
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/footer.css">
@@ -59,8 +86,8 @@ $lname = $row['lname'];
     ?>
 
 
-
-
+<div class="account_main_container">
+       <div class="account_main">
     <h2>Current User Data</h2>
     <p>Welcome
         <?php
@@ -75,20 +102,13 @@ $lname = $row['lname'];
 
 
 
-
-
-
-
-
-
-
     <form method="post">
         <button type="submit" name="logout">Logout</button>
     </form>
 
+</div>
 
-
-
+</div>
 
 
 

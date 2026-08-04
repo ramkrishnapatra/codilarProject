@@ -4,6 +4,9 @@
   box-sizing: border-box;
   background-color: black;
 }
+body {
+  width: 100%;
+}
 .main-section {
   width: 100%;
   height: auto;
@@ -80,4 +83,16 @@
 }
 .faq-item span {
   color: white;
+}
+
+@media (max-width: 768px) {
+  .main-section {
+    display: block;
+  }
+  .image-section {
+    width: 100%;
+  }
+  .description-section {
+    width: 100%;
+  }
 }

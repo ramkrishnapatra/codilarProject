@@ -40,7 +40,7 @@ session_start();
 
 
     <div class="container">
-
+        <!-- i am geting this $categoryImage from nav bar  -->
         <img class="bigImage" src="<?php echo $categoryImage; ?>" alt="">
 
 
@@ -153,7 +153,7 @@ session_start();
             <p class="text">
                 Sign in with your email or sign up to become an H&M member.
             </p>
-
+            <!-- after submit it will go to the Form/loginHandler.php -->
             <form action="Form/loginHandler.php" method="post">
                 <label for="emailInput">Email <span>*</span></label>
                 <input type="email" id="emailInput" name="email" placeholder="Email" required>
@@ -185,6 +185,8 @@ session_start();
             </div>
 
             <div class="form-box">
+
+                <!-- after submit it will go to Form/registerHandler.php  -->
                 <form action="Form/registerHandler.php" method="post">
                     <label for="memberEmail">Email</label>
                     <input type="email" id="memberEmail" name="email" placeholder="Enter your email" required>
@@ -240,7 +242,9 @@ session_start();
 
 
         <?php
+        // checking is session set or not 
         if (!isset($_SESSION['email'])) {
+            // checking if show signup set or not if yes then signup modal will open 
             if (isset($_GET['showSignup'])) {
                 echo '<script>
     document.addEventListener("DOMContentLoaded", function() {
@@ -250,13 +254,13 @@ session_start();
     </script>';
             }
 
-
+            // checking if show login set or not if yes then login modal will open
             if (isset($_GET['showLogin'])) {
                 echo '<script>
     document.addEventListener("DOMContentLoaded", function() {
         var loginModal = document.getElementById("loginForm");
         if (loginModal) loginModal.style.display = "block";';
-
+                // checking if show error set or not if yes then login modal will open with error
                 if (isset($_GET['error']) && $_GET['error'] === 'wrongpass') {
                     echo 'var errorMsg = document.getElementById("wrongPass_message");
         if (errorMsg) errorMsg.style.display = "block";';

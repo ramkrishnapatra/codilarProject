@@ -1,3 +1,4 @@
+<!-- fetching all category data beacuse in side bar all ctegory data present  -->
 <?php
 $apiUrl = "http://localhost/CodilarProject/api/getCategories.php";
 $ch = curl_init();
@@ -23,6 +24,7 @@ $categories =  $categoriesData['data'];
 
         <nav class="mobile-categories">
             <ul class="mobile-nav-list">
+                <!-- here  also i am seting attribute because i want data based on category id  -->
                 <?php foreach ($categories as $category) { ?>
                     <li class="mobile-category-item" data-category-id="<?php echo htmlspecialchars($category['category_id']); ?>">
                         <span><?php echo htmlspecialchars($category['category_name']); ?></span>
@@ -108,7 +110,7 @@ $categories =  $categoriesData['data'];
         const hamburgerBtn = document.querySelector(".hamburger");
         const subcategoryContainer = document.getElementById("mobileSidebarPhotoList");
 
-
+        // here i am fetching subcategory data first time so category id =1 
 
         fetch(`http://localhost/CodilarProject/api/getSubcategories.php?category_id=1`)
             .then(res => res.json())
@@ -117,6 +119,7 @@ $categories =  $categoriesData['data'];
                 resData.data.forEach(sub => {
                     const li = document.createElement("li");
                     li.className = "subcategory-item";
+                    // here i am creating <a> tag that will redirect to the plp page based on subcategory id and  subcategory name 
                     li.innerHTML = `
                                 <a href="plp.php?subcategory_id=${sub.subcategory_id}&subcategory_name=${encodeURIComponent(sub.subcategory_name)}">
                                     <img src="${sub.image_url}" alt="${sub.subcategory_name}" loading="lazy">
@@ -151,7 +154,7 @@ $categories =  $categoriesData['data'];
             item.addEventListener("click", (e) => {
                 const categoryId = item.getAttribute("data-category-id");
 
-
+                // here i am fetching second time based on categoryId and getting this category id from navbar where i was set it
                 fetch(`http://localhost/CodilarProject/api/getSubcategories.php?category_id=${categoryId}`)
                     .then(res => res.json())
                     .then(resData => {
@@ -160,6 +163,8 @@ $categories =  $categoriesData['data'];
                             resData.data.forEach(sub => {
                                 const li = document.createElement("li");
                                 li.className = "subcategory-item";
+
+                                // it is also redirecting to the plp page 
                                 li.innerHTML = `
                                 <a href="plp.php?subcategory_id=${sub.subcategory_id}&subcategory_name=${encodeURIComponent(sub.subcategory_name)}">
                                     <img src="${sub.image_url}" alt="${sub.subcategory_name}" loading="lazy">

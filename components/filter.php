@@ -1,7 +1,6 @@
 <?php
 
 // Existing URL filters
-// $currentSubcategoryId = $_GET['subcategory_id'] ?? null;
 $currentSubcategoryName = $_GET['subcategory_name'] ?? null;
 $currentProductName = $_GET['product_name'] ?? null;
 
@@ -110,15 +109,15 @@ $currentProductName = $_GET['product_name'] ?? null;
 
     const closeFilterBtn = document.getElementById("closeFilterBtn");
     const filterPanel = document.getElementById("filterPanel");
-
+    // here i am closing filter bar 
     if (closeFilterBtn) {
         closeFilterBtn.addEventListener('click', () => {
             filterPanel.classList.remove('active');
         });
     }
-
+    //    here i am converting php array to js array 
     const jsArray = <?php echo json_encode($productData['data']); ?>;
-
+    // using map i am creting an allprice array and taking max and min price to show on filter bar
     const allPrices = jsArray.map(p => Number(p.price));
     const maxPrice = Math.max(...allPrices);
     const minPrice = Math.min(...allPrices);
@@ -127,14 +126,14 @@ $currentProductName = $_GET['product_name'] ?? null;
     const maxPriceLabel = document.getElementById("maxPriceLabel");
 
     const range = document.getElementById("priceRange");
-
+    //  here i am seting range input min max and value 
     range.min = minPrice;
     range.max = maxPrice;
     range.value = minPrice;
-
+    // here i seting text content taht showing max nad min price 
     value.textContent = minPrice + " Rs";
     maxPriceLabel.textContent = maxPrice + " Rs";
-
+    //  this is the function that updating text content to show and selected price that will be sent in get request 
     range.addEventListener("input", function() {
         selectedPrice = this.value;
         value.textContent = this.value + " Rs";
@@ -145,18 +144,18 @@ $currentProductName = $_GET['product_name'] ?? null;
     const sizeForm = document.querySelector(".size_form");
     const allFilterSection = document.querySelector(".allFilterSection");
     const size_back = document.getElementById("size_back");
-
+    // it is opening size section 
     size.addEventListener("click", function() {
         sizeForm.style.display = "block";
         allFilterSection.style.display = "none";
     });
-
+    // closing size section 
     size_back.addEventListener("click", function() {
         sizeForm.style.display = "none";
         allFilterSection.style.display = "block";
     });
 
-
+    // here i am seting size to slectedsize that will send as parameter 
 
     document.querySelectorAll('input[name="size"]').forEach(function(input) {
 
@@ -173,9 +172,10 @@ $currentProductName = $_GET['product_name'] ?? null;
     document.querySelector(".btn-view").addEventListener("click", function(e) {
 
         e.preventDefault();
+        // URLSearchParams is a buil in function that will create an url based on params 
         let params = new URLSearchParams();
 
-
+        // checking if that current page param is currentSubcategoryName? then it will add to next params 
         <?php if ($currentSubcategoryName) { ?>
 
             params.append(
@@ -185,7 +185,7 @@ $currentProductName = $_GET['product_name'] ?? null;
 
         <?php } ?>
 
-
+        // checking if that current page param is currentProductName? then it will add to next params 
         <?php if ($currentProductName) { ?>
 
             params.append(
@@ -194,21 +194,21 @@ $currentProductName = $_GET['product_name'] ?? null;
             );
 
         <?php } ?>
-
+        // checking if user has selected size? then it will add  as params 
         if (selectedSize) {
 
             params.append("size", selectedSize);
 
         }
 
-
+        // checking if user has selected price? then it will add  as params 
         if (selectedPrice) {
 
             params.append("price", selectedPrice);
 
         }
 
-
+        // finally it will go to plp page with params 
 
         window.location.href = "plp.php?" + params.toString();
 

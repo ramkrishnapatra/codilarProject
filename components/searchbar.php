@@ -68,15 +68,15 @@
       searchInput.addEventListener('input', function() {
         const query = this.value.trim();
         clearTimeout(debounceTimer);
-
+        // if in input section tehere is no input then default search section will show and nothing will happen 
         if (query.length === 0) {
           searchResults.innerHTML = '';
           defaultSearchSections.style.display = 'block';
           return;
         }
-
+        // else default serch section will disappear and actual serch section wil open 
         defaultSearchSections.style.display = 'none';
-
+        // fatchin data based on input with 0.25  seccond interval
         debounceTimer = setTimeout(() => {
           fetch(`http://localhost/CodilarProject/api/search.php?q=${encodeURIComponent(query)}`)
             .then(res => res.json())
@@ -89,7 +89,7 @@
         }, 250);
       });
     }
-
+    // here checking both sub and product 
     function renderSearchResults(subcategories, products) {
       searchResults.innerHTML = '';
 
